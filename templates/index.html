@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Stock Market Virtual Investment Platform - Learn stock trading using virtual money with real market data without any financial risk">
+    <meta name="keywords" content="stock market, virtual trading, investment learning, stock simulator">
+    <title>Stock Market Virtual Investment Platform - Learn Trading Risk-Free</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/login" class="nav-link">Login</a></li>
+                <li><a href="/register" class="nav-link">Register</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Master Stock Trading Without Risk</h1>
+                <p class="hero-subtitle">
+                    Learn investment strategies using ₹1,00,000 virtual money with real-time market data.
+                    Perfect for beginners to understand the stock market without financial risk.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/register" class="btn btn-primary">Start Trading Now</a>
+                    <a href="#features" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">
+                Why Choose StockMaster?
+            </h2>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Virtual Money Trading
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Start with ₹1,00,000 virtual money. Practice buying and selling stocks without any real
+                        financial investment or risk.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Real Market Experience
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Trade with simulated real-time stock prices. Experience market volatility and learn to make
+                        informed decisions.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Portfolio Tracking
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Monitor your investments, track profit/loss in real-time, and analyze your trading performance
+                        with detailed insights.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Learn by Doing
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Best way to learn is by doing. Practice trading strategies, understand market trends, and become
+                        a confident investor.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Secure & Private
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Your data is encrypted and secure. Practice trading in a safe environment with complete privacy
+                        protection.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        Instant Transactions
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Execute buy and sell orders instantly. View transaction history and track every move you make in
+                        the market.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">
+                How It Works
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 800; margin: 0 auto 1rem;">
+                        1
+                    </div>
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Register</h3>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Create your free account in seconds
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--success-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 800; margin: 0 auto 1rem;">
+                        2
+                    </div>
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Get Virtual Money</h3>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Receive ₹1,00,000 virtual money instantly
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--secondary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 800; margin: 0 auto 1rem;">
+                        3
+                    </div>
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Start Trading</h3>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Buy and sell stocks from our market
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--danger-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 800; margin: 0 auto 1rem;">
+                        4
+                    </div>
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Track Performance</h3>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Monitor your profit/loss and learn
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Stocks Preview -->
+    <section class="py-5" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">
+                Trade Popular Stocks
+            </h2>
+
+            <div class="card">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">AAPL</div>
+                        <div class="stock-name">Apple Inc.</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">GOOGL</div>
+                        <div class="stock-name">Alphabet Inc.</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">MSFT</div>
+                        <div class="stock-name">Microsoft Corp.</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">TSLA</div>
+                        <div class="stock-name">Tesla Inc.</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">RELIANCE</div>
+                        <div class="stock-name">Reliance Industries</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: var(--bg-glass); border-radius: 15px;">
+                        <div class="stock-symbol" style="font-size: 1.5rem; margin-bottom: 0.5rem;">TCS</div>
+                        <div class="stock-name">Tata Consultancy</div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <p style="color: var(--text-muted);">And many more! <a href="/register"
+                            style="color: var(--primary-color); font-weight: 600;">Register now</a> to see all available
+                        stocks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5">
+        <div class="container text-center">
+            <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem;">
+                Ready to Start Your Trading Journey?
+            </h2>
+            <p
+                style="font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Join thousands of learners who are mastering stock trading with our virtual investment platform.
+                No risk, just learning!
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/register" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    Create Free Account
+                </a>
+                <a href="/login" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    Already Have Account?
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-secondary); padding: 3rem 0; border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <div class="container text-center">
+            <div class="navbar-brand" style="justify-content: center; margin-bottom: 1rem;">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                Virtual Stock Market Investment Platform for Learning
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                © 2026 StockMaster. Built with Antigravity AI. For educational purposes only.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

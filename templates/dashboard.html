@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trading Dashboard - Buy and sell stocks with virtual money">
+    <title>Trading Dashboard - StockMaster</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="/trading" class="nav-link">Trading ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/trading">Trading Dashboard</a>
+                        <a href="/trading">Live Stock Graph</a>
+                        <a href="/trading">Bar Chart</a>
+                        <a href="/trading">Buy Stocks</a>
+                        <a href="/trading">Sell Stocks</a>
+                        <a href="/transactions">Trade History</a>
+                    </div>
+                </li>
+                <li><a href="/sip" class="nav-link">SIP</a></li>
+                <li><a href="/portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="/transactions" class="nav-link">History</a></li>
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="py-4">
+        <div class="container">
+            <div class="mb-4">
+                <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">
+                    Trading Dashboard
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                    Buy and sell stocks to build your portfolio
+                </p>
+            </div>
+
+            <!-- Wallet Card -->
+            <div class="wallet-card card mb-4">
+                <div class="wallet-label">Available Balance</div>
+                <div class="wallet-balance" id="walletBalance">₹1,00,000.00</div>
+                <p style="opacity: 0.9; margin-top: 0.5rem;">
+                    Virtual money for trading • Updates in real-time
+                </p>
+            </div>
+
+            <!-- Stock Search & Filter -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="card-title">Available Stocks</h2>
+                    <div style="flex: 1; max-width: 400px; margin-left: 2rem;">
+                        <input type="text" id="stockSearch" class="form-input"
+                            placeholder="Search stocks by symbol or name..." style="margin-bottom: 0;">
+                    </div>
+                </div>
+
+                <!-- Real-time Update Indicator -->
+                <div
+                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--success-color);">
+                    <span
+                        style="width: 8px; height: 8px; background: var(--success-color); border-radius: 50%; animation: pulse 2s infinite;"></span>
+                    <span style="font-size: 0.875rem; font-weight: 600;">Live Market Data • Auto-refreshing</span>
+                </div>
+
+                <!-- Stocks Table -->
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>Stock</th>
+                                <th>Current Price</th>
+                                <th>Change</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stocksTableBody">
+                            <!-- Loading skeleton -->
+                            <tr>
+                                <td colspan="3">
+                                    <div style="display: flex; justify-content: center; padding: 3rem;">
+                                        <div class="spinner"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Stocks</div>
+                    <div class="stat-value"
+                        style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        20+
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Available for trading</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Transaction Fee</div>
+                    <div class="stat-value"
+                        style="background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        ₹0
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">No hidden charges</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Market Status</div>
+                    <div class="stat-value"
+                        style="background: var(--secondary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        Open
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Trade anytime</p>
+                </div>
+            </div>
+
+            <!-- Trading Tips -->
+            <div class="card mt-4" style="background: var(--success-gradient); color: white;">
+                <h3
+                    style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>💡</span>
+                    <span>Trading Tips</span>
+                </h3>
+                <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+                    <li style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem;">→</span>
+                        <span>Start with small quantities to understand how the market works</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem;">→</span>
+                        <span>Diversify your portfolio across different stocks</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem;">→</span>
+                        <span>Monitor your portfolio regularly to track profit and loss</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem;">→</span>
+                        <span>Don't invest all your money in a single stock</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-secondary); padding: 2rem 0; border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <div class="container text-center">
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                © 2026 StockMaster. Virtual trading platform for educational purposes.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <style>
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            margin: 0 0.25rem;
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transaction History - View all your buy and sell orders">
+    <title>Transactions - StockMaster</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="/trading" class="nav-link">Trading ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/trading">Trading Dashboard</a>
+                        <a href="/trading">Live Stock Graph</a>
+                        <a href="/trading">Bar Chart</a>
+                        <a href="/trading">Buy Stocks</a>
+                        <a href="/trading">Sell Stocks</a>
+                        <a href="/transactions">Trade History</a>
+                    </div>
+                </li>
+                <li><a href="/sip" class="nav-link">SIP</a></li>
+                <li><a href="/portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="/transactions" class="nav-link">History</a></li>
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Transactions Content -->
+    <section class="py-4">
+        <div class="container">
+            <div class="mb-4">
+                <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">
+                    Transaction History
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                    Complete record of all your buy and sell orders
+                </p>
+            </div>
+
+            <!-- Transaction Summary Cards -->
+            <div class="stats-grid mb-4">
+                <div class="stat-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📈</div>
+                    <div class="stat-label">Buy Orders</div>
+                    <div class="stat-value" style="color: var(--success-color);">
+                        Track
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">All purchase transactions</p>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📉</div>
+                    <div class="stat-label">Sell Orders</div>
+                    <div class="stat-value" style="color: var(--danger-color);">
+                        Monitor
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">All sale transactions</p>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📋</div>
+                    <div class="stat-label">Complete History</div>
+                    <div class="stat-value">
+                        View
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Date, time & details</p>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Transactions</h2>
+                    <div style="color: var(--text-muted); font-size: 0.875rem;">
+                        Most recent transactions appear first
+                    </div>
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Stock</th>
+                                <th>Type</th>
+                                <th>Order Type</th>
+                                <th>Quantity</th>
+                                <th>Price per Share</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Loading skeleton -->
+                            <tr>
+                                <td colspan="6">
+                                    <div style="display: flex; justify-content: center; padding: 3rem;">
+                                        <div class="spinner"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Transaction Insights -->
+            <div class="dashboard-grid mt-4">
+                <div class="card" style="background: var(--success-gradient); color: white;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💡</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">
+                        Understanding Transactions
+                    </h3>
+                    <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span><strong>BUY:</strong> When you purchase stocks, money is deducted from your
+                                wallet</span>
+                        </li>
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span><strong>SELL:</strong> When you sell stocks, money is added to your wallet</span>
+                        </li>
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span>Each transaction is recorded with date, time, and exact price</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--secondary-gradient); color: white;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">
+                        Trading Strategy Tips
+                    </h3>
+                    <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span>Review your transaction history to understand your trading patterns</span>
+                        </li>
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span>Compare buy and sell prices to calculate your profit margins</span>
+                        </li>
+                        <li style="display: flex; align-items: start; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">→</span>
+                            <span>Learn from both successful and unsuccessful trades</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="card mt-4">
+                <h3
+                    style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>ℹ️</span>
+                    <span>Transaction Details</span>
+                </h3>
+                <div style="display: grid; gap: 1.5rem;">
+                    <div
+                        style="padding: 1rem; background: var(--bg-glass); border-radius: 12px; border-left: 4px solid var(--success-color);">
+                        <div
+                            style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">
+                            Timestamp Accuracy
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            Every transaction is recorded with precise date and time information to help you track your
+                            trading activity accurately.
+                        </p>
+                    </div>
+
+                    <div
+                        style="padding: 1rem; background: var(--bg-glass); border-radius: 12px; border-left: 4px solid var(--primary-color);">
+                        <div
+                            style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">
+                            Price Recording
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            The exact price per share at the time of transaction is saved, allowing you to see
+                            historical pricing and your decision-making process.
+                        </p>
+                    </div>
+
+                    <div
+                        style="padding: 1rem; background: var(--bg-glass); border-radius: 12px; border-left: 4px solid var(--warning-color);">
+                        <div
+                            style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">
+                            Learning Tool
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            Use your transaction history as a learning tool to understand what trading strategies work
+                            best for you and identify areas for improvement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="card mt-4 text-center" style="background: var(--primary-gradient); color: white;">
+                <h3 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem;">
+                    Ready to Make More Trades?
+                </h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.95; font-size: 1.1rem;">
+                    Head back to the dashboard to continue your trading journey
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="/dashboard" class="btn"
+                        style="background: white; color: var(--primary-color); display: inline-flex;">
+                        Trading Dashboard
+                    </a>
+                    <a href="/portfolio" class="btn btn-outline"
+                        style="border-color: white; color: white; display: inline-flex;">
+                        View Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-secondary); padding: 2rem 0; border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <div class="container text-center">
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                © 2026 StockMaster. Virtual trading platform for educational purposes.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

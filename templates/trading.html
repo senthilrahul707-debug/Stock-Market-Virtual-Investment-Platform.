@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockMaster - Advanced Trading</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .grid-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="light-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="/trading" class="nav-link active-link">Trading ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="scrollToSection('chart-section')">Live Stock Graph</a>
+                        <a href="#" onclick="scrollToSection('bar-section')">Bar Chart</a>
+                        <a href="#" onclick="triggerTrade('buy')">Buy Stocks</a>
+                        <a href="#" onclick="triggerTrade('sell')">Sell Stocks</a>
+                        <a href="#order-book">Trade History</a>
+                    </div>
+                </li>
+                <li><a href="/sip" class="nav-link">SIP</a></li>
+                <li><a href="/portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="/transactions" class="nav-link">History</a></li>
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Trading Dashboard -->
+    <section class="py-4">
+        <div class="container">
+            <!-- Header & Stock Selector -->
+            <div class="card mb-4">
+                <div class="card-header"
+                    style="justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h1 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem;">Trading Terminal</h1>
+                        <p style="color: var(--text-secondary); margin: 0;">Advanced tools for analysis and execution
+                        </p>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="wallet-pill"
+                            style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 50px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Balance</span>
+                            <span id="navWalletBalance"
+                                style="font-weight: 700; color: var(--text-primary); margin-left: 0.5rem;">₹Loading...</span>
+                        </div>
+
+                        <select id="activeStockSelect" class="form-select" style="min-width: 250px;"
+                            onchange="updateDashboard()">
+                            <option value="">Select Stock for Analysis...</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-dashboard">
+                <!-- Left Column: Charts -->
+                <div class="chart-column">
+                    <!-- Line Chart -->
+                    <div class="card mb-4" id="chart-section">
+                        <div class="card-header">
+                            <h2 class="card-title">Live Price Movement</h2>
+                            <div class="live-indicator">
+                                <span class="pulse-dot"></span> Live
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="card mb-4" id="bar-section">
+                        <div class="card-header">
+                            <h2 class="card-title">Volume & Performance</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Trading Controls -->
+                <div class="control-column">
+                    <!-- Stock Info Card -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title" id="infoSymbol">SELECT STOCK</h2>
+                        </div>
+                        <div style="text-align: center; padding: 1rem 0;">
+                            <div style="font-size: 2.5rem; font-weight: 800;" id="infoPrice">₹0.00</div>
+                            <div style="font-size: 1rem;" id="infoChange">0.00%</div>
+                        </div>
+                        <div class="stats-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                            <div
+                                style="background: var(--bg-tertiary); padding: 0.75rem; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">
+                                    Day High</div>
+                                <div style="font-weight: 700;" id="infoHigh">₹0.00</div>
+                            </div>
+                            <div
+                                style="background: var(--bg-tertiary); padding: 0.75rem; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">
+                                    Day Low</div>
+                                <div style="font-weight: 700;" id="infoLow">₹0.00</div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                            <button class="btn btn-success" onclick="triggerTrade('buy')">BUY</button>
+                            <button class="btn btn-danger" onclick="triggerTrade('sell')">SELL</button>
+                        </div>
+                    </div>
+
+                    <!-- Limit Order / Stop Loss Tabs -->
+                    <div class="card">
+                        <div class="tab-container">
+                            <button class="tab-btn active-tab" onclick="switchTab('limit')" id="tab-limit">Limit
+                                Order</button>
+                            <button class="tab-btn" onclick="switchTab('stoploss')" id="tab-stoploss">Stop Loss</button>
+                        </div>
+
+                        <!-- Limit Order Form -->
+                        <div id="panel-limit" class="tab-panel" style="display: block;">
+                            <form id="limitOrderForm" onsubmit="placeLimitOrder(event)">
+                                <input type="hidden" id="limitStock" name="stock">
+                                <div class="form-group">
+                                    <label class="form-label">Order Type</label>
+                                    <select class="form-select" id="limitType">
+                                        <option value="BUY_LIMIT">Buy Limit</option>
+                                        <option value="SELL_LIMIT">Sell Limit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quantity</label>
+                                    <input type="number" class="form-input" id="limitQty" min="1" value="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Target Price (₹)</label>
+                                    <input type="number" class="form-input" id="limitPrice" step="0.01" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Place Limit
+                                    Order</button>
+                            </form>
+                        </div>
+
+                        <!-- Stop Loss Form -->
+                        <div id="panel-stoploss" class="tab-panel" style="display: none;">
+                            <form id="stopLossForm" onsubmit="placeStopLoss(event)">
+                                <input type="hidden" id="slStock" name="stock">
+                                <div class="form-group">
+                                    <label class="form-label">Quantity</label>
+                                    <input type="number" class="form-input" id="slQty" min="1" value="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Trigger Price (₹)</label>
+                                    <input type="number" class="form-input" id="slPrice" step="0.01" required>
+                                </div>
+                                <button type="submit" class="btn btn-danger" style="width: 100%;">Set Stop Loss</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Book / History -->
+            <div class="card mt-4" id="order-book">
+                <div class="card-header">
+                    <h2 class="card-title">Order Book & Trade History</h2>
+                </div>
+                <!-- Watchlist embedded here or separate? User asked for Trade History -->
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>Stock</th>
+                                <th>Type</th>
+                                <th>Details</th>
+                                <th>Target</th>
+                                <th>Current</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Inline init logic to handle specific dashboard needs that rely on Chart.js
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize charts first
+            if (typeof initDashboardCharts === 'function') {
+                initDashboardCharts();
+            }
+        });
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function triggerTrade(type) {
+            const symbol = document.getElementById('activeStockSelect').value;
+            const priceText = document.getElementById('infoPrice').innerText.replace('₹', '').replace(',', '');
+            const price = parseFloat(priceText);
+
+            if (!symbol) {
+                showAlert('Please select a stock first', 'error');
+                return;
+            }
+
+            if (type === 'buy') openBuyModal(symbol, price);
+            else openSellModal(symbol, price);
+        }
+    </script>
+</body>
+
+</html>

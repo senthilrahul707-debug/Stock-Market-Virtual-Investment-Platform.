@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login or Register to StockMaster - Virtual Stock Trading Platform">
+    <title>{% if mode == 'login' %}Login{% else %}Register{% endif %} - StockMaster</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/login" class="nav-link">Login</a></li>
+                <li><a href="/register" class="nav-link">Register</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Auth Form Section -->
+    <section class="py-5" style="min-height: 85vh; display: flex; align-items: center;">
+        <div class="container">
+            <div style="max-width: 500px; margin: 0 auto;">
+                <div class="card" style="padding: 3rem;">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo"
+                            class="logo-img" style="width: 80px; height: 80px; margin: 0 auto 1.5rem;">
+                        <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">
+                            {% if mode == 'login' %}
+                            Welcome Back!
+                            {% else %}
+                            Create Account
+                            {% endif %}
+                        </h1>
+                        <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                            {% if mode == 'login' %}
+                            Login to continue your trading journey
+                            {% else %}
+                            Start your virtual trading journey with ₹1,00,000
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <form id="authForm" onsubmit="handleAuth(event, {{ 'true' if mode == 'login' else 'false' }})">
+                        <div class="form-group">
+                            <label class="form-label" for="username">Username</label>
+                            <input type="text" class="form-input" id="username" name="username"
+                                placeholder="Enter your username" required autocomplete="username">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <input type="password" class="form-input" id="password" name="password"
+                                placeholder="Enter your password" required
+                                autocomplete="{% if mode == 'login' %}current-password{% else %}new-password{% endif %}">
+                        </div>
+
+                        {% if mode == 'register' %}
+                        <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                            <span>ℹ️</span>
+                            <span>You'll receive ₹1,00,000 virtual money upon registration!</span>
+                        </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                            {% if mode == 'login' %}
+                            Login to Dashboard
+                            {% else %}
+                            Create Account & Start Trading
+                            {% endif %}
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p style="color: var(--text-secondary);">
+                            {% if mode == 'login' %}
+                            Don't have an account?
+                            <a href="/register"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: none;">
+                                Register here
+                            </a>
+                            {% else %}
+                            Already have an account?
+                            <a href="/login"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: none;">
+                                Login here
+                            </a>
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    {% if mode == 'register' %}
+                    <div class="mt-4" style="padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; text-align: center;">
+                            What You'll Get
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="color: var(--success-color); font-size: 1.5rem;">✓</span>
+                                <span style="color: var(--text-secondary);">₹1,00,000 virtual money to start
+                                    trading</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="color: var(--success-color); font-size: 1.5rem;">✓</span>
+                                <span style="color: var(--text-secondary);">Access to 20+ popular stocks</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="color: var(--success-color); font-size: 1.5rem;">✓</span>
+                                <span style="color: var(--text-secondary);">Real-time portfolio tracking</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="color: var(--success-color); font-size: 1.5rem;">✓</span>
+                                <span style="color: var(--text-secondary);">Complete transaction history</span>
+                            </li>
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="text-center mt-3">
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        <span style="font-weight: 600;">Note:</span> This is a virtual trading platform for educational
+                        purposes only.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-secondary); padding: 2rem 0; border-top: 1px solid var(--border-color);">
+        <div class="container text-center">
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                © 2026 StockMaster. Built with Antigravity AI.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

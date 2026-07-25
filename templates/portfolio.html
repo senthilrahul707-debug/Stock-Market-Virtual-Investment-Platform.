@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Investment Portfolio - Track stocks, profit and loss">
+    <title>Portfolio - StockMaster</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StockMaster Logo" class="logo-img">
+                <span>StockMaster</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="/trading" class="nav-link">Trading ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/trading">Trading Dashboard</a>
+                        <a href="/trading">Live Stock Graph</a>
+                        <a href="/trading">Bar Chart</a>
+                        <a href="/trading">Buy Stocks</a>
+                        <a href="/trading">Sell Stocks</a>
+                        <a href="/transactions">Trade History</a>
+                    </div>
+                </li>
+                <li><a href="/sip" class="nav-link">SIP</a></li>
+                <li><a href="/portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="/transactions" class="nav-link">History</a></li>
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <div class="theme-toggle-slider"></div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Portfolio Content -->
+    <section class="py-4">
+        <div class="container">
+            <div class="mb-4">
+                <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">
+                    My Portfolio
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                    Track your investments and performance
+                </p>
+            </div>
+
+            <!-- Portfolio Summary Stats -->
+            <div class="stats-grid mb-4">
+                <div class="stat-card">
+                    <div class="stat-label">Wallet Balance</div>
+                    <div class="stat-value" id="walletBalance"
+                        style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        ₹1,00,000.00
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Available for trading</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Invested</div>
+                    <div class="stat-value" id="totalInvested">
+                        ₹0.00
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Amount invested in stocks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Current Value</div>
+                    <div class="stat-value" id="totalCurrentValue">
+                        ₹0.00
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Market value of holdings</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total P/L</div>
+                    <div class="stat-value" id="totalProfitLoss">
+                        ₹0.00
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Profit or loss</p>
+                </div>
+            </div>
+
+            <!-- Portfolio Holdings -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Your Holdings</h2>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--success-color);">
+                        <span
+                            style="width: 8px; height: 8px; background: var(--success-color); border-radius: 50%; animation: pulse 2s infinite;"></span>
+                        <span style="font-size: 0.875rem; font-weight: 600;">Live Updates</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio Table -->
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>Stock</th>
+                                <th>Quantity</th>
+                                <th>Invested Amount</th>
+                                <th>Current Price</th>
+                                <th>Current Value</th>
+                                <th>Profit/Loss</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolioTableBody">
+                            <!-- Loading skeleton -->
+                            <tr>
+                                <td colspan="7">
+                                    <div style="display: flex; justify-content: center; padding: 3rem;">
+                                        <div class="spinner"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Performance Insights -->
+            <div class="dashboard-grid mt-4">
+                <div class="card">
+                    <h3
+                        style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.8rem;">📊</span>
+                        <span>Portfolio Insights</span>
+                    </h3>
+                    <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+                        <li style="padding: 0.75rem; background: var(--bg-glass); border-radius: 10px;">
+                            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                                Diversification
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.875rem;">
+                                Spread your investments across multiple stocks to reduce risk
+                            </div>
+                        </li>
+                        <li style="padding: 0.75rem; background: var(--bg-glass); border-radius: 10px;">
+                            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                                Performance Tracking
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.875rem;">
+                                Monitor your profit/loss regularly to understand market patterns
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3
+                        style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.8rem;">💼</span>
+                        <span>Investment Tips</span>
+                    </h3>
+                    <ul style="list-style: none; padding: 0; display: grid; gap: 0.75rem;">
+                        <li style="padding: 0.75rem; background: var(--bg-glass); border-radius: 10px;">
+                            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                                Long-term Thinking
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.875rem;">
+                                Don't panic during market dips - hold quality stocks long-term
+                            </div>
+                        </li>
+                        <li style="padding: 0.75rem; background: var(--bg-glass); border-radius: 10px;">
+                            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                                Regular Review
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.875rem;">
+                                Review your portfolio weekly to rebalance if needed
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4" style="background: var(--primary-gradient); color: white; text-align: center;">
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                    Want to expand your portfolio?
+                </h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">
+                    Browse available stocks and make your next investment
+                </p>
+                <a href="/dashboard" class="btn"
+                    style="background: white; color: var(--primary-color); display: inline-flex;">
+                    Go to Trading Dashboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-secondary); padding: 2rem 0; border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <div class="container text-center">
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                © 2026 StockMaster. Virtual trading platform for educational purposes.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <style>
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</body>
+
+</html>
